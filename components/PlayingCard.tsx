@@ -21,10 +21,10 @@ const SIZES = {
 };
 
 const TONE_GLOW: Record<CardTone, string> = {
-  neutral: "0 20px 40px -20px rgba(0,0,0,0.85)",
-  muted: "0 12px 24px -16px rgba(0,0,0,0.7)",
-  win: "0 0 34px -4px rgba(121,185,140,0.7), 0 20px 40px -20px rgba(0,0,0,0.85)",
-  loss: "0 0 34px -4px rgba(193,74,60,0.75), 0 20px 40px -20px rgba(0,0,0,0.85)",
+  neutral: "0 24px 48px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(148,163,184,0.15)",
+  muted: "0 16px 32px -16px rgba(0,0,0,0.6)",
+  win: "0 0 40px -4px rgba(52,211,153,0.5), 0 24px 48px -20px rgba(0,0,0,0.7)",
+  loss: "0 0 40px -4px rgba(248,113,113,0.5), 0 24px 48px -20px rgba(0,0,0,0.7)",
 };
 
 export function PlayingCard({
@@ -57,7 +57,7 @@ export function PlayingCard({
         transition={{ type: "spring", stiffness: 260, damping: 24 }}
       >
         <div
-          className="card-face absolute inset-0 flex flex-col justify-between rounded-[10px] p-1.5"
+          className="card-face absolute inset-0 flex flex-col justify-between rounded-xl p-2"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -66,30 +66,30 @@ export function PlayingCard({
           }}
         >
           <span
-            className="absolute inset-1 rounded-[7px]"
-            style={{ boxShadow: `inset 0 0 0 1px ${toneInk}22` }}
+            className="absolute inset-1.5 rounded-lg"
+            style={{ boxShadow: `inset 0 0 0 1px ${toneInk}18` }}
           />
           <span
-            className={`text-tabular font-semibold leading-none ${s.corner}`}
+            className={`text-tabular font-bold leading-none ${s.corner}`}
             style={{ color: toneInk }}
           >
             {value}
           </span>
           <span
-            className={`text-tabular absolute inset-0 flex items-center justify-center font-medium ${s.center}`}
+            className={`text-tabular absolute inset-0 flex items-center justify-center font-semibold ${s.center}`}
             style={{ color: toneInk }}
           >
             {value}
           </span>
           <span
-            className={`text-tabular self-end font-semibold leading-none ${s.corner}`}
+            className={`text-tabular self-end font-bold leading-none ${s.corner}`}
             style={{ color: toneInk, transform: "rotate(180deg)" }}
           >
             {value}
           </span>
         </div>
         <div
-          className="card-back absolute inset-0 rounded-[10px]"
+          className="card-back absolute inset-0 rounded-xl"
           style={{
             transform: "rotateY(180deg)",
             backfaceVisibility: "hidden",
@@ -98,7 +98,7 @@ export function PlayingCard({
         />
       </motion.div>
       {label ? (
-        <span className="text-tabular absolute -bottom-5 left-1/2 -translate-x-1/2 text-[0.6rem] uppercase tracking-[0.2em] text-faint">
+        <span className="text-tabular absolute -bottom-5 left-1/2 -translate-x-1/2 text-[0.65rem] font-medium uppercase tracking-wider text-faint">
           {label}
         </span>
       ) : null}

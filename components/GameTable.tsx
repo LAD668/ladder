@@ -20,19 +20,18 @@ function SideBetBanner({ game }: { game: LadderGame }) {
     <motion.div
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex items-center gap-3 rounded-xl border border-[var(--color-line)] bg-black/30 px-4 py-2"
+      className="flex items-center gap-3 rounded-2xl border border-[var(--color-line)] bg-[rgba(15,23,42,0.5)] px-4 py-2.5 backdrop-blur-sm"
     >
-      <span className="text-tabular text-[0.6rem] uppercase tracking-widest text-faint">
+      <span className="text-tabular text-[0.65rem] font-medium uppercase tracking-wider text-faint">
         Side bet
       </span>
-      <span className="font-display text-xs uppercase tracking-[0.14em]" style={{ color }}>
-        {side.result === "win" ? "Paid" : side.result === "push" ? "Push" : "Lost"}
-        {" "}
+      <span className="text-xs font-semibold uppercase tracking-wide" style={{ color }}>
+        {side.result === "win" ? "Paid" : side.result === "push" ? "Push" : "Lost"}{" "}
         {side.ratioLabel}
       </span>
       {side.aceResult ? (
         <span
-          className="text-tabular text-[0.6rem] uppercase tracking-widest"
+          className="text-tabular text-[0.65rem] font-medium uppercase tracking-wider"
           style={{
             color: side.aceResult === "win" ? "var(--color-win)" : "var(--color-loss-bright)",
           }}
@@ -53,11 +52,9 @@ function StageHeadline({ game }: { game: LadderGame }) {
   if (state.phase === "betting") {
     return (
       <div className="text-center">
-        <p className="font-display text-sm uppercase tracking-[0.3em] text-muted">
-          Awaiting the deal
-        </p>
-        <p className="text-tabular mt-1 text-[0.7rem] uppercase tracking-widest text-faint">
-          place a bet to reveal your starting card
+        <p className="font-display text-base font-600 text-muted">Awaiting the deal</p>
+        <p className="text-tabular mt-1 text-xs text-faint">
+          Place a bet to reveal your starting card
         </p>
       </div>
     );
@@ -66,11 +63,9 @@ function StageHeadline({ game }: { game: LadderGame }) {
   if (state.phase === "mulligan-window") {
     return (
       <div className="text-center">
-        <p className="font-display text-sm uppercase tracking-[0.3em] text-brass-bright">
-          Starting Card
-        </p>
-        <p className="text-tabular mt-1 text-[0.7rem] uppercase tracking-widest text-faint">
-          mulligan now, or climb Rung 1
+        <p className="font-display text-base font-600 text-brass-bright">Starting card</p>
+        <p className="text-tabular mt-1 text-xs text-faint">
+          Mulligan now, or climb Rung 1
         </p>
       </div>
     );
@@ -88,7 +83,7 @@ function StageHeadline({ game }: { game: LadderGame }) {
         className="text-center"
       >
         <p
-          className="font-display text-3xl font-800 uppercase tracking-[0.14em]"
+          className="font-display text-3xl font-800 tracking-tight"
           style={{ color: won ? "var(--color-win)" : "var(--color-loss-bright)" }}
         >
           {won ? `Cashed ×${r.multiplier}` : "Busted"}
@@ -108,12 +103,12 @@ function StageHeadline({ game }: { game: LadderGame }) {
   return (
     <div className="text-center">
       <div className="flex items-center justify-center gap-3">
-        <span className="font-display text-4xl font-800 brass-text leading-none">
+        <span className="font-display text-5xl font-800 brass-text leading-none">
           ×{mult}
         </span>
       </div>
-      <p className="text-tabular mt-1 text-[0.72rem] uppercase tracking-widest text-muted">
-        holding {game.potentialPayout} · beat the card to reach ×{game.nextMultiplier}
+      <p className="text-tabular mt-2 text-xs text-muted">
+        Holding {game.potentialPayout} · beat the card to reach ×{game.nextMultiplier}
       </p>
     </div>
   );
@@ -139,22 +134,22 @@ export function GameTable({ game }: { game: LadderGame }) {
       : "neutral";
 
   return (
-    <div className="panel panel-brass relative overflow-hidden rounded-3xl">
-      <div className="felt-inset relative flex min-h-[360px] flex-col items-center justify-between gap-4 rounded-3xl px-5 py-6">
+    <div className="panel panel-brass brass-edge relative overflow-hidden rounded-3xl">
+      <div className="felt-inset relative flex min-h-[380px] flex-col items-center justify-between gap-5 rounded-3xl px-6 py-7">
         <div className="flex w-full items-start justify-between gap-3">
-          <div className="flex flex-col items-center gap-1">
+          <div className="flex flex-col items-center gap-2">
             <PlayingCard card={null} faceDown size="sm" />
-            <span className="text-tabular text-[0.55rem] uppercase tracking-widest text-faint">
+            <span className="text-tabular text-[0.6rem] font-medium uppercase tracking-wider text-faint">
               {game.cardsRemaining} left
             </span>
           </div>
-          <div className="min-h-[52px] flex-1 pt-1">
+          <div className="min-h-[56px] flex-1 pt-1">
             <StageHeadline game={game} />
           </div>
           <div className="w-[46px]" />
         </div>
 
-        <div className="flex items-center justify-center gap-5 py-2">
+        <div className="flex items-center justify-center gap-6 py-3">
           <AnimatePresence mode="popLayout">
             {primaryCard ? (
               <motion.div
@@ -192,12 +187,12 @@ export function GameTable({ game }: { game: LadderGame }) {
           </AnimatePresence>
         </div>
 
-        <div className="min-h-[40px] w-full">
+        <div className="min-h-[44px] w-full">
           {state.phase === "shield-window" && state.pendingCard && state.currentCard ? (
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-tabular text-center text-[0.72rem] uppercase tracking-widest text-loss-bright"
+              className="text-tabular text-center text-xs font-medium text-loss-bright"
             >
               {rankLabel(state.pendingCard.rank)} fails to beat{" "}
               {rankLabel(state.currentCard.rank)} — reject it or accept the loss

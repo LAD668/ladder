@@ -16,31 +16,32 @@ interface ActionButtonProps {
   flex?: boolean;
 }
 
-const VARIANT_STYLE: Record<Variant, { bg: string; color: string; shadow: string }> = {
+const VARIANT_STYLE: Record<Variant, { bg: string; color: string; shadow: string; border?: string }> = {
   primary: {
-    bg: "linear-gradient(175deg, var(--color-brass-bright), var(--color-brass) 55%, var(--color-brass-dim))",
+    bg: "linear-gradient(135deg, #fde68a 0%, #f0b429 50%, #d97706 100%)",
     color: "#1a1206",
-    shadow: "0 10px 26px -12px rgba(200,162,74,0.8)",
+    shadow: "0 12px 28px -10px rgba(240,180,41,0.55)",
   },
   success: {
-    bg: "linear-gradient(175deg, #8fd0a1, #5fa878 60%, #3c7554)",
-    color: "#0a1a10",
-    shadow: "0 10px 26px -12px rgba(121,185,140,0.7)",
+    bg: "linear-gradient(135deg, #6ee7b7 0%, #34d399 50%, #059669 100%)",
+    color: "#022c22",
+    shadow: "0 12px 28px -10px rgba(52,211,153,0.45)",
   },
   danger: {
-    bg: "linear-gradient(175deg, #d8584a, #b23b30 60%, #7c261e)",
-    color: "#fbeee6",
-    shadow: "0 10px 26px -12px rgba(193,74,60,0.7)",
+    bg: "linear-gradient(135deg, #fda4af 0%, #f87171 50%, #dc2626 100%)",
+    color: "#450a0a",
+    shadow: "0 12px 28px -10px rgba(248,113,113,0.45)",
   },
   shield: {
-    bg: "linear-gradient(175deg, #6fb0c9, #3f7f9c 60%, #295768)",
-    color: "#05161d",
-    shadow: "0 10px 26px -12px rgba(90,160,190,0.7)",
+    bg: "linear-gradient(135deg, #7dd3fc 0%, #38bdf8 50%, #0284c7 100%)",
+    color: "#082f49",
+    shadow: "0 12px 28px -10px rgba(56,189,248,0.45)",
   },
   outline: {
-    bg: "rgba(255,255,255,0.03)",
+    bg: "rgba(255,255,255,0.04)",
     color: "var(--color-cream)",
-    shadow: "inset 0 0 0 1px var(--color-line)",
+    shadow: "none",
+    border: "1px solid var(--color-line-bright)",
   },
 };
 
@@ -60,24 +61,25 @@ function ActionButton({
         type="button"
         onClick={onClick}
         disabled={disabled}
-        whileHover={!disabled ? { scale: 1.02 } : undefined}
-        whileTap={!disabled ? { scale: 0.97 } : undefined}
-        className="font-display relative flex w-full flex-col items-center justify-center rounded-xl px-4 py-3 uppercase tracking-[0.2em] transition-all disabled:cursor-not-allowed"
+        whileHover={!disabled ? { scale: 1.02, y: -1 } : undefined}
+        whileTap={!disabled ? { scale: 0.98 } : undefined}
+        className="font-display relative flex w-full flex-col items-center justify-center rounded-2xl px-4 py-3.5 transition-all disabled:cursor-not-allowed"
         style={{
           color: disabled ? "var(--color-faint)" : style.color,
           background: disabled ? "rgba(255,255,255,0.03)" : style.bg,
           boxShadow: disabled ? "inset 0 0 0 1px var(--color-line)" : style.shadow,
+          border: disabled ? undefined : style.border,
         }}
       >
-        <span className="text-sm font-700">{label}</span>
+        <span className="text-sm font-700 tracking-wide">{label}</span>
         {sub ? (
-          <span className="text-tabular mt-0.5 text-[0.62rem] tracking-widest opacity-80">
+          <span className="text-tabular mt-0.5 text-[0.65rem] tracking-wide opacity-80">
             {sub}
           </span>
         ) : null}
       </motion.button>
       {disabled && reason ? (
-        <span className="pointer-events-none absolute -top-2 left-1/2 z-20 w-max max-w-[220px] -translate-x-1/2 -translate-y-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-raised)] px-3 py-2 text-center text-[0.65rem] leading-snug text-muted opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100">
+        <span className="pointer-events-none absolute -top-2 left-1/2 z-20 w-max max-w-[220px] -translate-x-1/2 -translate-y-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-raised)] px-3 py-2 text-center text-[0.65rem] leading-snug text-muted opacity-0 shadow-xl backdrop-blur-md transition-opacity duration-150 group-hover:opacity-100">
           {reason}
         </span>
       ) : null}
@@ -86,8 +88,8 @@ function ActionButton({
 }
 
 function DecisionTimer({ fraction }: { fraction: number }) {
-  const size = 60;
-  const stroke = 5;
+  const size = 64;
+  const stroke = 4;
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const seconds = Math.ceil(fraction * DECISION_SECONDS);
@@ -105,7 +107,7 @@ function DecisionTimer({ fraction }: { fraction: number }) {
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
+          stroke="rgba(255,255,255,0.06)"
           strokeWidth={stroke}
         />
         <circle
@@ -133,7 +135,7 @@ function DecisionTimer({ fraction }: { fraction: number }) {
 
 function DockShell({ children }: { children: ReactNode }) {
   return (
-    <div className="panel panel-brass rounded-2xl p-4">
+    <div className="panel panel-brass rounded-3xl p-4">
       <div className="flex items-stretch gap-3">{children}</div>
     </div>
   );
@@ -236,10 +238,8 @@ export function ActionDock({ game }: { game: LadderGame }) {
   }
 
   return (
-    <div className="panel rounded-2xl p-4 text-center">
-      <p className="text-tabular text-xs uppercase tracking-[0.25em] text-faint">
-        Build your bet, then deal the starting card
-      </p>
+    <div className="panel rounded-3xl p-5 text-center">
+      <p className="text-sm text-muted">Build your bet, then deal the starting card</p>
     </div>
   );
 }

@@ -37,47 +37,35 @@ export function DiscardTray({ rankCounts, discard, currentCard }: DiscardTrayPro
   const totalPlayed = discard.length;
 
   return (
-    <div className="panel rounded-2xl p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="panel rounded-3xl p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-sm font-700 uppercase tracking-[0.3em] text-cream">
-            Discard Tray
-          </h2>
-          <p className="text-tabular text-[0.65rem] uppercase tracking-widest text-faint">
-            open shoe · live rank counts
-          </p>
+          <h2 className="font-display text-base font-700 text-cream">Discard tray</h2>
+          <p className="text-tabular text-xs text-faint">Open shoe · live rank counts</p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="text-right">
-            <div className="text-tabular text-[0.6rem] uppercase tracking-widest text-faint">
-              remaining
+            <div className="text-tabular text-[0.65rem] font-medium uppercase tracking-wider text-faint">
+              Remaining
             </div>
-            <div className="text-tabular text-lg font-semibold text-brass-bright">
-              {totalRemaining}
-            </div>
+            <div className="text-tabular text-lg font-700 text-brass-bright">{totalRemaining}</div>
           </div>
           <div className="text-right">
-            <div className="text-tabular text-[0.6rem] uppercase tracking-widest text-faint">
-              played
+            <div className="text-tabular text-[0.65rem] font-medium uppercase tracking-wider text-faint">
+              Played
             </div>
-            <div className="text-tabular text-lg font-semibold text-muted">
-              {totalPlayed}
-            </div>
+            <div className="text-tabular text-lg font-700 text-muted">{totalPlayed}</div>
           </div>
-          <div className="flex overflow-hidden rounded-full border border-[var(--color-line)]">
+          <div className="flex overflow-hidden rounded-xl border border-[var(--color-line)] bg-[rgba(15,23,42,0.4)] p-0.5">
             {(["rank", "remaining"] as SortMode[]).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setSort(mode)}
-                className="text-tabular px-3 py-1 text-[0.6rem] uppercase tracking-widest transition-colors"
+                className="text-tabular rounded-lg px-3 py-1.5 text-[0.65rem] font-medium uppercase tracking-wider transition-all"
                 style={{
-                  background:
-                    sort === mode ? "rgba(200,162,74,0.22)" : "transparent",
-                  color:
-                    sort === mode
-                      ? "var(--color-brass-bright)"
-                      : "var(--color-faint)",
+                  background: sort === mode ? "rgba(240,180,41,0.2)" : "transparent",
+                  color: sort === mode ? "var(--color-brass-bright)" : "var(--color-faint)",
                 }}
               >
                 {mode === "rank" ? "By rank" : "By count"}
@@ -97,26 +85,24 @@ export function DiscardTray({ rankCounts, discard, currentCard }: DiscardTrayPro
               key={tile.rank}
               layout
               transition={{ type: "spring", stiffness: 320, damping: 30 }}
-              className="felt-inset relative flex flex-col items-center rounded-lg px-1.5 pb-1.5 pt-2"
+              className="felt-inset relative flex flex-col items-center rounded-xl px-1.5 pb-2 pt-2.5 transition-opacity"
               style={{
                 boxShadow: inPlay
-                  ? "inset 0 0 0 1px rgba(236,210,140,0.6), inset 0 2px 20px rgba(0,0,0,0.5)"
+                  ? "inset 0 0 0 1px rgba(253,230,138,0.4), 0 0 16px -6px rgba(240,180,41,0.2)"
                   : undefined,
-                opacity: isDepleted ? 0.42 : 1,
+                opacity: isDepleted ? 0.4 : 1,
               }}
             >
               <span
                 className="text-tabular text-sm font-semibold leading-none"
                 style={{
-                  color: inPlay
-                    ? "var(--color-brass-bright)"
-                    : "var(--color-cream)",
+                  color: inPlay ? "var(--color-brass-bright)" : "var(--color-cream)",
                 }}
               >
                 {rankLabel(tile.rank)}
               </span>
               <span
-                className="text-tabular mt-1 text-xl font-semibold leading-none"
+                className="text-tabular mt-1 text-xl font-700 leading-none"
                 style={{
                   color: isDepleted
                     ? "var(--color-loss)"
@@ -129,8 +115,8 @@ export function DiscardTray({ rankCounts, discard, currentCard }: DiscardTrayPro
               </span>
               <div className="mt-1.5 flex gap-[3px]">
                 {Array.from({ length: 4 }).map((_, i) => {
-                  let color = "rgba(236,210,140,0.16)";
-                  if (i < played) color = "rgba(147,160,150,0.85)";
+                  let color = "rgba(148,163,184,0.2)";
+                  if (i < played) color = "rgba(148,163,184,0.6)";
                   else if (i < played + inPlay) color = "var(--color-brass-bright)";
                   return (
                     <span

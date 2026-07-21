@@ -12,16 +12,14 @@ export function MultiplierLadder({ currentRung, active }: MultiplierLadderProps)
   const rungs = [...RUNGS].reverse();
 
   return (
-    <div className="panel panel-brass flex h-full flex-col rounded-2xl p-3">
-      <div className="mb-2 flex items-baseline justify-between px-1">
-        <h2 className="font-display text-xs font-700 uppercase tracking-[0.32em] text-muted">
-          The Ladder
-        </h2>
-        <span className="text-tabular text-[0.6rem] uppercase tracking-widest text-faint">
+    <div className="panel panel-brass flex h-full flex-col rounded-3xl p-4">
+      <div className="mb-3 flex items-center justify-between px-1">
+        <h2 className="font-display text-sm font-700 text-cream">The Ladder</h2>
+        <span className="rounded-full bg-[rgba(56,189,248,0.1)] px-2.5 py-0.5 text-tabular text-[0.65rem] font-medium uppercase tracking-wider text-accent">
           Multiplier
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-1.5">
+      <div className="flex flex-1 flex-col gap-2">
         {rungs.map((rung) => {
           const isCurrent = currentRung === rung.level && active;
           const isCleared = currentRung > rung.level;
@@ -29,29 +27,30 @@ export function MultiplierLadder({ currentRung, active }: MultiplierLadderProps)
           return (
             <div
               key={rung.level}
-              className="relative flex flex-1 items-center overflow-hidden rounded-xl px-3 transition-colors"
+              className="relative flex flex-1 items-center overflow-hidden rounded-2xl px-3.5 py-2 transition-all duration-300"
               style={{
                 background: isCurrent
-                  ? "linear-gradient(100deg, rgba(200,162,74,0.28), rgba(200,162,74,0.06))"
+                  ? "linear-gradient(100deg, rgba(240,180,41,0.2), rgba(240,180,41,0.04))"
                   : isCleared
-                    ? "linear-gradient(100deg, rgba(121,185,140,0.12), transparent)"
-                    : "linear-gradient(100deg, rgba(255,255,255,0.03), transparent)",
-                boxShadow: isCurrent
-                  ? "inset 0 0 0 1px rgba(236,210,140,0.55)"
-                  : "inset 0 0 0 1px rgba(37,48,41,0.9)",
+                    ? "linear-gradient(100deg, rgba(52,211,153,0.12), transparent)"
+                    : "rgba(255,255,255,0.02)",
+                border: isCurrent
+                  ? "1px solid rgba(253,230,138,0.35)"
+                  : "1px solid rgba(148,163,184,0.08)",
+                boxShadow: isCurrent ? "0 0 20px -8px rgba(240,180,41,0.35)" : "none",
               }}
             >
               {isCurrent ? (
                 <motion.span
                   layoutId="rung-marker"
-                  className="absolute left-0 top-0 h-full w-1"
+                  className="absolute left-0 top-0 h-full w-1 rounded-r-full"
                   style={{ background: "var(--color-brass-bright)" }}
                 />
               ) : null}
               <div className="flex w-full items-center justify-between">
-                <div className="flex flex-col">
+                <div className="flex flex-col gap-0.5">
                   <span
-                    className="text-tabular text-[0.6rem] uppercase tracking-[0.25em]"
+                    className="text-tabular text-[0.65rem] font-medium uppercase tracking-wider"
                     style={{
                       color: isCurrent
                         ? "var(--color-brass-bright)"
@@ -61,7 +60,7 @@ export function MultiplierLadder({ currentRung, active }: MultiplierLadderProps)
                     Rung {rung.level}
                   </span>
                   <span
-                    className="font-display text-[0.62rem] uppercase tracking-[0.14em]"
+                    className="text-xs font-medium"
                     style={{
                       color: isCurrent ? "var(--color-cream)" : "var(--color-muted)",
                     }}
@@ -70,16 +69,13 @@ export function MultiplierLadder({ currentRung, active }: MultiplierLadderProps)
                   </span>
                 </div>
                 <span
-                  className={`font-display leading-none ${isApex ? "text-3xl" : "text-2xl"}`}
+                  className={`font-display font-800 leading-none ${isApex ? "text-3xl" : "text-2xl"}`}
                   style={{
                     color: isCurrent
                       ? "var(--color-brass-bright)"
                       : isApex
                         ? "var(--color-brass)"
-                        : "color-mix(in srgb, var(--color-brass) 62%, #6d6a5a)",
-                    textShadow: isCurrent
-                      ? "0 0 18px rgba(236,210,140,0.5)"
-                      : "none",
+                        : "color-mix(in srgb, var(--color-brass) 55%, var(--color-muted))",
                   }}
                 >
                   ×{rung.multiplier}
@@ -89,21 +85,19 @@ export function MultiplierLadder({ currentRung, active }: MultiplierLadderProps)
           );
         })}
         <div
-          className="flex items-center justify-between rounded-xl px-3 py-1.5"
+          className="flex items-center justify-between rounded-2xl px-3.5 py-2"
           style={{
             background:
               currentRung === 0 && active
-                ? "linear-gradient(100deg, rgba(200,162,74,0.2), transparent)"
+                ? "linear-gradient(100deg, rgba(240,180,41,0.12), transparent)"
                 : "rgba(255,255,255,0.02)",
-            boxShadow: "inset 0 0 0 1px rgba(37,48,41,0.9)",
+            border: "1px solid rgba(148,163,184,0.08)",
           }}
         >
-          <span className="text-tabular text-[0.6rem] uppercase tracking-[0.25em] text-faint">
+          <span className="text-tabular text-[0.65rem] font-medium uppercase tracking-wider text-faint">
             Start
           </span>
-          <span className="text-tabular text-[0.6rem] uppercase tracking-widest text-faint">
-            base card
-          </span>
+          <span className="text-xs text-faint">Base card</span>
         </div>
       </div>
     </div>
